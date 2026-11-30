@@ -58,14 +58,13 @@ body {
 
 .page {
   display: flex;
-
 }
 
 
 .content {
-    flex: 1;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
+  flex: 1;
+  /* fix long content from extending width */
+  min-width: 0; 
 }
 
 .page_header {
@@ -100,9 +99,13 @@ p {
 .about_us {
   padding-top: 20%;
   padding-bottom: 20%;
-  padding-left: 5%;
   background-color: #780228;
   color:#001b3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  min-width: 0; 
 }
 
 .contact_us {
@@ -130,13 +133,13 @@ p {
 
 .three_quart_split {
   display: inline-block;
-  width: 750px;
+  flex: 3;
   justify-items: center;
 }
 
 .quart_split {
   display: inline-block;
-  width: 600px;
+  flex: 1;
   align-items: center;
   justify-items: center;
   text-align: center;
