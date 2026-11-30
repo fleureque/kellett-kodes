@@ -1,0 +1,23 @@
+@font-face {
+  font-family: armiesDisplay;
+  src: url(fonts/armies_display.ttf); 
+}
+
+
+@font-face {
+  font-family: Garet;
+  src: url(fonts/garet_book.ttf); 
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: Garet;
+  src: url(fonts/garet_heavy.ttf); 
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: VT323;
+  src: url(fonts/VT323.ttf); 
+  font-weight: normal;
+}
