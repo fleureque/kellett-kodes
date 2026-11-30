@@ -97,8 +97,7 @@ p {
 }
 
 .about_us {
-  padding-top: 20%;
-  padding-bottom: 20%;
+  padding: 10% 0;
   background-color: #780228;
   color:#001b3d;
   display: flex;
@@ -134,14 +133,19 @@ p {
 .three_quart_split {
   display: inline-block;
   flex: 3;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .quart_split {
   display: inline-block;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* horizontal */
   align-items: center;
-  justify-items: center;
   text-align: center;
 }
 
