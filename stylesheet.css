@@ -25,6 +25,13 @@ body {
   flex-direction: column;
 }
 
+.navbar {
+  background-size: 15px 15px;
+  background-position: -19px -19px;
+  background-image: radial-gradient(#b8c8e5 3px, #AABEE5 0);
+
+}
+
 .navbar_label {
   width: 80%;
   border: none;
