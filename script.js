@@ -1,5 +1,5 @@
-function openSlides() {
-    window.location.href = 'presentations.html';
+function openRoadmap() {
+    window.location.href = 'roadmap.html';
 }
 
 function openHome() {
