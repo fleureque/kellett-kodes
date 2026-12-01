@@ -25,7 +25,7 @@ body {
   flex-direction: column;
 }
 
-.navbar-label {
+.navbar_label {
   width: 80%;
   border: none;
   background-color: transparent;
@@ -34,7 +34,7 @@ body {
   padding: 0;
 }
 
-.navbar-label img {
+.navbar_label img {
   display: block;
   width: 100%;
   height: auto;
