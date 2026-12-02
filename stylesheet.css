@@ -256,11 +256,36 @@ p {
 
 .roadmap_popup_left {
   position: absolute;
+  animation: fadeInCropLeft 0.1s ease-out forwards;
   transform: translateX(calc(-100% - 10px) );
   
 }
 
 .roadmap_popup_right {
   position: absolute;
+  animation: fadeInCropRight 0.1s ease-out forwards;
   transform: translateX(calc(80px + 10px));
+}
+
+/* Animation for Popup */
+@keyframes fadeInCropLeft {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 100%);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes fadeInCropRight {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 100% 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
 }
