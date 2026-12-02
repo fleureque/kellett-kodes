@@ -196,7 +196,7 @@ p {
   display: grid;
   place-items: center;
 
-  height: 170vh;
+  height: 190vh;
   width: 100%;
   background-size: 20px 20px;
   background-position: -19px -19px;
@@ -216,16 +216,22 @@ p {
 }
 
 .roadmap_points {
-  width: 6%;
+  width: 80px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   
-  gap: 12vh;
+  gap: 15vh;
 }
 
 .roadmap_point {
+  min-width: 100%;
+  display: flex;
+}
+
+.roadmap_point_button {
+  position: relative;
   width: 100%;
   box-sizing: border-box;
   border: none;
@@ -233,7 +239,28 @@ p {
   padding: 0;
   cursor: pointer;
 }
-.roadmap_point img {
+.roadmap_point_button img {
   width: 100%;
   image-rendering: pixelated;
+}
+
+
+.roadmap_popup {
+  height: 50vh;
+}
+
+.roadmap_popup img {
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.roadmap_popup_left {
+  position: absolute;
+  transform: translateX(calc(-100% - 10px) );
+  
+}
+
+.roadmap_popup_right {
+  position: absolute;
+  transform: translateX(calc(80px + 10px));
 }
