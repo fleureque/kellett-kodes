@@ -353,3 +353,17 @@ p {
 .roadmap_popup_text h1 {
   color: white;
 }
+
+.faq_1 {
+  background-color: #001b3d;
+  color: white;
+  text-align: center;
+  padding: 2%;
+}
+
+.faq_2 {
+  background-color: #780228;
+  color: white;
+  text-align: center;
+  padding: 2%
+}
