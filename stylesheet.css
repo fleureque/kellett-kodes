@@ -57,7 +57,7 @@ body {
   image-rendering: pixelated;
 }
 
-.navbar_label:hover .navbar_label_title {
+.navbar_label.ready:hover .navbar_label_title {
   clip-path: inset(0 0 0 0);
 }
 
@@ -70,13 +70,15 @@ body {
   display: grid;
   clip-path: inset(0 0 0 100%);
   place-items: center;
+}
+
+.navbar_label_title.ready {
   transition: clip-path 0.15s ease-out 0s;
 }
 
 .navbar_label_title_highlighted {
   z-index: 0;
 }
-
 
 .navbar_label_title > * {
   grid-area: 1 / 1; 
