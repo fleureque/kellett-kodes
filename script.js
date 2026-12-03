@@ -17,8 +17,6 @@ window.addEventListener("load", (event) => {
             const title = button.querySelector(".navbar_label_title")
             if (button.matches(':hover')) {
                 button.addEventListener("mouseleave", () => {
-                    console.log("skibidi")
-                    
                     title.classList.add("ready");
                     button.classList.add("ready");
                     console.log(title.classList)
