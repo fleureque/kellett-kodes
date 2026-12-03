@@ -44,13 +44,7 @@ body {
   /* grid display is for the button and icon to be able to layer */
   display: grid;
   place-items: center;
-}
-
-.navbar_icon {
-  z-index: 2;
-  padding-left: 25%;
-  padding-right: 10%;
-  box-sizing: border-box;
+  position: relative;
 }
 
 .navbar_label img {
@@ -63,17 +57,69 @@ body {
   image-rendering: pixelated;
 }
 
+.navbar_label:hover .navbar_label_title {
+  clip-path: inset(0 0 0 0);
+}
+
+.navbar_label_title {
+  position: absolute;
+  z-index: 2;
+  height: 100%;
+  right: 0;
+  transform: translateX(-20%);
+  display: grid;
+  clip-path: inset(0 0 0 100%);
+  place-items: center;
+}
+
+.navbar_label_title_highlighted {
+  z-index: 0;
+}
+
+.navbar_label_title.ready {
+  transition: clip-path 0.15s ease-out 0s;
+}
+
+.navbar_label_title > * {
+  grid-area: 1 / 1; 
+}
+
+.navbar_label_title img {
+  display: block;
+  width: auto;
+  height: 100%;
+  /* ensures pixel perfect */
+  image-rendering: pixelated;
+}
+
+.navbar_label_title h1 {
+  height: 100%;
+  color: white;
+  font-size: 50px;
+}
+
+.navbar_icon {
+  z-index: 2;
+  padding-left: 25%;
+  padding-right: 10%;
+  box-sizing: border-box;
+}
+
 .navbar_line {
   width: 80%;
   z-index: 1;
   background-image: url("assets/navbar_lines/red.png");
   background-size: contain;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
   min-height: 100vh;
   /* ensures pixel perfect */
   image-rendering: pixelated;
   /* allows the buttons under the line div to be clicked  */
   pointer-events: none;
 }
+
 
 /* PAGE */
 
