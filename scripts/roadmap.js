@@ -10,7 +10,7 @@ window.addEventListener("load", (event) => {
         checkpoint_button.classList.add('roadmap_point_button');
         const img = document.createElement('img');
         img.src = 'assets/roadmap/godotCheckpoint.png';
-        img.alt = 'Checkpoint ${i}';
+        img.alt = `Checkpoint ${i + 1}`;
         checkpoint_button.appendChild(img);
         checkpoint.appendChild(checkpoint_button);
         roadmap_points.appendChild(checkpoint);
@@ -19,7 +19,7 @@ window.addEventListener("load", (event) => {
 
         const popup = document.createElement('div');
         const popup_img = document.createElement('img');
-        popup_img.alt = 'Description for Checkpoint ${i}';
+        popup_img.alt = `Description for Checkpoint ${i + 1}`;
         popup.classList.add("roadmap_popup");
         if (i % 2 == 0) {
             popup.classList.add("roadmap_popup_right");
@@ -32,6 +32,23 @@ window.addEventListener("load", (event) => {
         }
         popup.appendChild(popup_img);
         checkpoint.appendChild(popup);
+
+        // Popup text
+        const popup_text = document.createElement('div');
+        popup_text.classList.add("roadmap_popup_text");
+        
+        const popup_title = document.createElement('h1');
+        popup_title.textContent = `Week ${i + 1}`;
+
+        if (i % 2 == 0) {
+            popup_text.classList.add("roadmap_popup_text_right");
+        } else {
+            popup_text.classList.add("roadmap_popup_text_left");
+        }
+
+        popup_text.appendChild(popup_title);
+        popup.appendChild(popup_text);
+
 
         checkpoint_button.addEventListener('click', () => {
             displayCheckpoint(i);

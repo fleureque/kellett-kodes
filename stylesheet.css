@@ -248,6 +248,11 @@ p {
 .roadmap_popup {
   height: 50vh;
   transition: opacity 0.1s ease-out 0s, clip-path 0.1s ease-out 0s;
+  display: grid;
+}
+
+.roadmap_popup > * {
+  grid-area: 1 / 1;
 }
 
 .roadmap_popup img {
@@ -286,3 +291,20 @@ p {
   clip-path: inset(0 0 0 0);
 }
 
+
+.roadmap_popup_text {
+  display: flex;
+  flex-direction: column;
+}
+
+.roadmap_popup_text_left {
+  padding: 15px calc(5% + 5px);
+}
+
+.roadmap_popup_text_right {
+  padding: 15px calc(10% + 5px);
+}
+
+.roadmap_popup_text h1 {
+  color: white;
+}

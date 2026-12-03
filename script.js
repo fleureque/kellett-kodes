@@ -5,3 +5,7 @@ function openRoadmap() {
 function openHome() {
     window.location.href = 'index.html';
 }
+
+function openResources() {
+    window.location.href = 'resources.html'
+}
