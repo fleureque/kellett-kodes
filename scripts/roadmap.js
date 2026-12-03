@@ -15,6 +15,24 @@ window.addEventListener("load", (event) => {
         checkpoint.appendChild(checkpoint_button);
         roadmap_points.appendChild(checkpoint);
         
+        // Popup
+
+        const popup = document.createElement('div');
+        const popup_img = document.createElement('img');
+        popup_img.alt = 'Description for Checkpoint ${i}';
+        popup.classList.add("roadmap_popup");
+        if (i % 2 == 0) {
+            popup.classList.add("roadmap_popup_right");
+            popup.classList.add("roadmap_popup_right_hidden");
+            popup_img.src = 'assets/roadmap/godotRightBox.png';
+        } else {
+            popup.classList.add("roadmap_popup_left");
+            popup.classList.add("roadmap_popup_left_hidden");
+            popup_img.src = 'assets/roadmap/godotLeftBox.png';
+        }
+        popup.appendChild(popup_img);
+        checkpoint.appendChild(popup);
+
         checkpoint_button.addEventListener('click', () => {
             displayCheckpoint(i);
         });
@@ -24,25 +42,24 @@ window.addEventListener("load", (event) => {
 });
 
 function displayCheckpoint(number) {
-    console.log("hi")
+    const popup = checkpoints[number].querySelector(".roadmap_popup")
     if (!checkpoints_showing[number]) {
-        const popup = document.createElement('div');
-        const popup_img = document.createElement('img');
-        popup_img.alt = 'Description for Checkpoint ${number}';
-        popup.classList.add("roadmap_popup");
         if (number % 2 == 0) {
-            popup.classList.add("roadmap_popup_right");
-            popup_img.src = 'assets/roadmap/godotRightBox.png';
+            popup.classList.remove("roadmap_popup_right_hidden");
+            popup.classList.add("roadmap_popup_right_shown")
         } else {
-            popup.classList.add("roadmap_popup_left");
-            popup_img.src = 'assets/roadmap/godotLeftBox.png';
+            popup.classList.remove("roadmap_popup_left_hidden");
+            popup.classList.add("roadmap_popup_left_shown")
         }
-        popup.appendChild(popup_img);
-        checkpoints[number].appendChild(popup);
-        checkpoints_showing[number] = true;
+        checkpoints_showing[number] = true
     } else {
-        checkpoints[number].querySelector(".roadmap_popup").remove();
-        checkpoints_showing[number] = false;
+        if (number % 2 == 0) {
+            popup.classList.remove("roadmap_popup_right_shown");
+            popup.classList.add("roadmap_popup_right_hidden")
+        } else {
+            popup.classList.remove("roadmap_popup_left_shown");
+            popup.classList.add("roadmap_popup_left_hidden")
+        }
+        checkpoints_showing[number] = false
     }
-    
 }
