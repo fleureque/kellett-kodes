@@ -1,8 +1,23 @@
 let checkpoints = []
 let checkpoints_showing = []
+let mode = "godot"
 
 window.addEventListener("load", (event) => {
-    const roadmap_points = document.querySelector('.roadmap_points')
+    const roadmap_points = document.querySelector('.roadmap_points');
+
+    // Retrieve mode from local storage
+    try {
+        if (localStorage.getItem("roadmapMode") === null) {
+            mode = "godot"
+            localStorage.setItem("roadmapMode", "godot");
+        } else {
+            mode = localStorage.getItem("roadmapMode")
+        }
+    } catch (error) {
+        console.warn("localStorage is unavailable: ", error);
+        mode = "godot"
+    }
+
     for (let i = 0; i < 7; ++i) {
         const checkpoint = document.createElement('div');
         checkpoint.classList.add('roadmap_point');
@@ -79,4 +94,23 @@ function displayCheckpoint(number) {
         }
         checkpoints_showing[number] = false
     }
+}
+
+function changeToGodotMode() {
+    try {
+        localStorage.setItem("roadmapMode", "godot");
+    } catch (error) {
+        console.warn("localStorage is unavailable: ", error);
+    }
+    mode = "godot"
+    
+}
+
+function changeToRenpyMode() {
+    try {
+        localStorage.setItem("roadmapMode", "renpy");
+    } catch (error) {
+        console.warn("localStorage is unavailable: ", error);
+    }
+    mode = "renpy"
 }

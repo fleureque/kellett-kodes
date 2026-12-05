@@ -233,6 +233,44 @@ p {
 
 
 /* ROADMAP */
+.roadmap_display {
+  display: grid;
+}
+
+
+.roadmap_display > * {
+  grid-area: 1 / 1;
+}
+
+.roadmap_selector {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-left: 20px;
+}
+.roadmap_selector_button {
+  height: 10%;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: scale 0.1s ease-out 0s;
+  width: fit-content;
+}
+.roadmap_selector_button img {
+  display: block;
+  height: 100%;
+  transition: scale 0.1s ease-out 0s
+}
+
+.roadmap_selector_button img:hover {
+  scale: 1.1;
+}
+
 .roadmap {
   display: grid;
   place-items: center;
