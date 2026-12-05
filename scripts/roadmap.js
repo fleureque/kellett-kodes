@@ -3,6 +3,8 @@ let checkpoints_showing = []
 let mode = "godot"
 const roadmap_points = document.querySelector('.roadmap_points');
 const roadmap_line = document.querySelector('.roadmap_line');
+const roadmap_selector = document.querySelector('.roadmap_selector');
+const roadmap = document.querySelector('.roadmap')
 
 const controller = new AbortController();
 
@@ -24,6 +26,16 @@ function resetRoadmap() {
         console.warn("localStorage is unavailable: ", error);
         mode = "godot"
     }
+
+    // Set roadmap background
+    if (mode == "godot") {
+        roadmap.classList.remove("renpy");
+        roadmap.classList.add("godot");
+    } else if (mode == "renpy") {
+        roadmap.classList.remove("godot");
+        roadmap.classList.add("renpy");
+    }
+    // Generate Checkpoints
 
     for (let i = 0; i < 7; ++i) {
         const checkpoint = document.createElement('div');
@@ -102,6 +114,17 @@ function resetRoadmap() {
     }
     roadmap_line_img.alt="roadmap line";
     roadmap_line.appendChild(roadmap_line_img);
+
+    // Set roadmap selector options
+    let roadmap_selector_godot = roadmap_selector.querySelector('.roadmap_selector_button_godot')
+    let roadmap_selector_renpy = roadmap_selector.querySelector('.roadmap_selector_button_renpy')
+    if (mode == "godot") {
+        roadmap_selector_godot.firstElementChild.classList.remove("not_selected");
+        roadmap_selector_renpy.firstElementChild.classList.add("not_selected");
+    } else if (mode == "renpy") {
+        roadmap_selector_renpy.firstElementChild.classList.remove("not_selected");
+        roadmap_selector_godot.firstElementChild.classList.add("not_selected");
+    }
 }
 
 
