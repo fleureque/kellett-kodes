@@ -1,11 +1,18 @@
 let checkpoints = []
 let checkpoints_showing = []
 let mode = "godot"
+const roadmap_points = document.querySelector('.roadmap_points');
+const roadmap_line = document.querySelector('.roadmap_line');
 
-window.addEventListener("load", (event) => {
-    const roadmap_points = document.querySelector('.roadmap_points');
+const controller = new AbortController();
 
+function resetRoadmap() {
     // Retrieve mode from local storage
+    checkpoints = [];
+    checkpoints_showing = [];
+    roadmap_points.replaceChildren();
+    roadmap_line.replaceChildren();
+    console.log(checkpoints_showing)
     try {
         if (localStorage.getItem("roadmapMode") === null) {
             mode = "godot"
@@ -24,7 +31,11 @@ window.addEventListener("load", (event) => {
         const checkpoint_button = document.createElement('button');
         checkpoint_button.classList.add('roadmap_point_button');
         const img = document.createElement('img');
-        img.src = 'assets/roadmap/godotCheckpoint.png';
+        if (mode == "godot") {
+            img.src = 'assets/roadmap/godotCheckpoint.png';
+        } else if (mode == "renpy") {
+            img.src = 'assets/roadmap/renpyCheckpoint.png';
+        }
         img.alt = `Checkpoint ${i + 1}`;
         checkpoint_button.appendChild(img);
         checkpoint.appendChild(checkpoint_button);
@@ -39,11 +50,19 @@ window.addEventListener("load", (event) => {
         if (i % 2 == 0) {
             popup.classList.add("roadmap_popup_right");
             popup.classList.add("roadmap_popup_right_hidden");
-            popup_img.src = 'assets/roadmap/godotRightBox.png';
+            if (mode == "godot") {
+                popup_img.src = 'assets/roadmap/godotRightBox.png';
+            } else if (mode == "renpy") {
+                popup_img.src = 'assets/roadmap/renpyRightBox.png';
+            }
         } else {
             popup.classList.add("roadmap_popup_left");
             popup.classList.add("roadmap_popup_left_hidden");
-            popup_img.src = 'assets/roadmap/godotLeftBox.png';
+            if (mode == "godot") {
+                popup_img.src = 'assets/roadmap/godotLeftBox.png';
+            } else if (mode == "renpy") {
+                popup_img.src = 'assets/roadmap/renpyLeftBox.png';
+            }
         }
         popup.appendChild(popup_img);
         checkpoint.appendChild(popup);
@@ -70,11 +89,27 @@ window.addEventListener("load", (event) => {
         });
         checkpoints.push(checkpoint);
         checkpoints_showing.push(false);
+
+
+
     }
-});
+    // Modify roadmap line
+    const roadmap_line_img = document.createElement('img');
+    if (mode == "godot") {
+        roadmap_line_img.src = 'assets/roadmap/godotRoadmap.png';
+    } else if (mode == "renpy") {
+        roadmap_line_img.src = 'assets/roadmap/renpyRoadmap.png';
+    }
+    roadmap_line_img.alt="roadmap line";
+    roadmap_line.appendChild(roadmap_line_img);
+}
+
+
+window.addEventListener("load", resetRoadmap);
 
 function displayCheckpoint(number) {
     const popup = checkpoints[number].querySelector(".roadmap_popup")
+    console.log(checkpoints_showing[number])
     if (!checkpoints_showing[number]) {
         if (number % 2 == 0) {
             popup.classList.remove("roadmap_popup_right_hidden");
@@ -102,8 +137,8 @@ function changeToGodotMode() {
     } catch (error) {
         console.warn("localStorage is unavailable: ", error);
     }
-    mode = "godot"
-    
+    mode = "godot";
+    resetRoadmap();
 }
 
 function changeToRenpyMode() {
@@ -112,5 +147,6 @@ function changeToRenpyMode() {
     } catch (error) {
         console.warn("localStorage is unavailable: ", error);
     }
-    mode = "renpy"
+    mode = "renpy";
+    resetRoadmap();
 }
