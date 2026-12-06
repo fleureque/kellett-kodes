@@ -6,7 +6,7 @@
         <link rel="stylesheet" href="fonts.css">
         <title>Kellett Kodes - Tutorials</title>
         <script src="script.js" defer></script>
-        <script src="scripts/roadmap.js"></script>
+        <script src="scripts/cookies.js" defer></script>
         <meta charset="utf-8">
         <link rel="icon" type="image/x-icon" href="dragon_logo.png">
     </head>
@@ -93,6 +93,28 @@
                 </div>
                 <div class="navbar_line" style="background-image: url('assets/navbar_lines/blue.png');">
                 </div>
+            </div>
+        </div>
+        <div class="free_cookies_popup hidden">
+            <img src="assets/cookie/freeCookies.png" alt="free cookie popup">
+        </div>
+        <div class="cookies_popup hidden">
+            <img src="assets/cookie/window.png" alt="cookie popup">
+            <div class="cookies_popup_buttons">
+                <button onclick="acceptCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/Yes_pressed.png" alt="Yes Cookie Clicked" />
+                        <img src="assets/cookie/Yes.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="Yes Cookie" />
+                        
+                    </div>
+                    
+                </button>
+                <button onclick="declineCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/No_pressed.png" alt="No Cookie Clicked" />
+                        <img src="assets/cookie/No.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="No Cookie" />
+                    </div>
+                </button>
             </div>
         </div>
     </body>
