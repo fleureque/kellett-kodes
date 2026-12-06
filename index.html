@@ -6,6 +6,7 @@
         <link rel="stylesheet" href="fonts.css">
         <title>Kellett Kodes</title>
         <script src="script.js" defer></script>
+        <script src="scripts/cookies.js" defer></script>
         <meta charset="utf-8">
         <link rel="icon" type="image/x-icon" href="dragon_logo.png">
     </head>
@@ -42,7 +43,7 @@
                 </div>
                 <div class="about_us">
                     <div class="three_quart_split">
-                        <div style="height:60px;width:720px;overflow:auto;background-color: #edf0f2;padding:4%;border-top-left-radius:20px;border-top-right-radius:20px;">
+                        <div style="height:60px;width:720px;overflow:hidden;background-color: #edf0f2;padding:4%;border-top-left-radius:20px;border-top-right-radius:20px;">
                             <h1 style="text-align: center;">❮ The Club ❯</h1>
                         </div>
                         <div style="height:300px;width:720px;overflow:auto;background-color: #edf0f2;padding:4%;padding-bottom:10%;border-bottom-left-radius:20px;border-bottom-right-radius:20px;">
@@ -118,5 +119,29 @@
                 </div>
             </div>
         </div>
+        <div class="free_cookies_popup hidden">
+            <img src="assets/cookie/freeCookies.png" alt="free cookie popup">
+        </div>
+        <div class="cookies_popup hidden">
+            <img src="assets/cookie/window.png" alt="cookie popup">
+            <div class="cookies_popup_buttons">
+                <button onclick="acceptCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/Yes_pressed.png" alt="Yes Cookie Clicked" />
+                        <img src="assets/cookie/Yes.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="Yes Cookie" />
+                        
+                    </div>
+                    
+                </button>
+                <button onclick="declineCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/No_pressed.png" alt="No Cookie Clicked" />
+                        <img src="assets/cookie/No.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="No Cookie" />
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        
     </body>
 </html>

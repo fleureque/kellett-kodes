@@ -1,8 +1,11 @@
 body {
-    margin: 0; /* Remove white space around page */
-   
+  margin: 0; /* Remove white space around page */
+  display: grid;
 }
 
+body > * {
+  grid-area: 1 / 1;
+}
 /* NAVBAR */
 .navbar {
   position: sticky;
@@ -341,6 +344,10 @@ p {
   transform: scale(1.1); 
 }
 
+.roadmap_point_button:active {
+  transform: scale(0.9);
+}
+
 .roadmap_popup {
   height: 50vh;
   transition: opacity 0.1s ease-out 0s, clip-path 0.1s ease-out 0s;
@@ -417,4 +424,97 @@ p {
   color: white;
   text-align: center;
   padding: 2%
+}
+
+
+.free_cookies_popup {
+  position: fixed;
+  width: 35%;
+  bottom: 0;
+  margin: 20px;
+  transition: transform 0.5s ease-out 0.5s;
+  display: grid;
+  align-items: end;
+  
+}
+
+.free_cookies_popup > img {
+  image-rendering: pixelated;
+  width: 100%;
+}
+
+.free_cookies_popup.shown {
+  transform: translateX(0%);
+}
+
+.free_cookies_popup.hidden {
+  transform: translateX(-200%);
+}
+
+.cookies_popup {
+  position: fixed;
+  width: 35%;
+  bottom: 0;
+  margin: 20px;
+  transition: transform 0.5s ease-out;
+  display: grid;
+  align-items: end;
+}
+
+.cookies_popup > * {
+  grid-area: 1 / 1;
+}
+
+.cookies_popup > img {
+  image-rendering: pixelated;
+  width: 100%;
+}
+
+.cookies_popup.shown {
+  transform: translateX(0%);
+}
+
+.cookies_popup.hidden {
+  transform: translateX(-200%);
+}
+
+
+.cookies_popup_buttons {
+  z-index: 100;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.cookies_popup_buttons button {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0;
+  width: 37.5%;
+  margin-bottom: 5%;
+  transition: filter 0.1s ease-out 0s;
+}
+
+.cookies_popup_buttons button img {
+  display: block;
+  image-rendering: pixelated;
+  width: 100%;
+}
+
+.cookies_popup_buttons_clicked_container {
+  display: grid ;
+}
+
+.cookies_popup_buttons_clicked_container  > * {
+  grid-area: 1 / 1;
+}
+
+.cookies_popup_buttons_clicked_container_not_pressed:active {
+  opacity: 0;
+}
+
+.cookies_popup_buttons button:hover {
+  filter: brightness(80%);
 }
