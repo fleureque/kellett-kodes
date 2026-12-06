@@ -18,4 +18,8 @@ This is a website that we're making to promote and provide resources for our cod
 * Documentation-like markdown based website with summaries/resources for each session
 * Links on side of some pages so people can jump between sections
 
+## Screenshots
+![Homepage](screenshots/homepage.png)
+![Roadmap](screenshots/roadmap.png)
+![Resources](screenshots/resources.png)
 
