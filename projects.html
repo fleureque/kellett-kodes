@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="stylesheet.css">
+        <link rel="stylesheet" href="colors.css">
+        <link rel="stylesheet" href="fonts.css">
+        <title>Kellett Kodes - Tutorials</title>
+        <script src="script.js" defer></script>
+        <script src="scripts/cookies.js" defer></script>
+        <meta charset="utf-8">
+        <link rel="icon" type="image/x-icon" href="dragon_logo.png">
+    </head>
+    <body>
+        <div class="page">
+            <div class="content">
+                <div class="title_page">
+                <h1 style="text-align: center;">❮ Projects ❯</h1>
+                <p style="text-align: center;">Presentations made by student leaders - preview!</p>
+                </div>
+                <footer class="page_footer">
+            </div>
+            
+
+            </footer>
+            <div class="navbar">
+                <!-- NOTE: FOR EACH NEW PAGE MODIFY WHICH LABEL HAS THE HIGHLIGHT AND ALSO THE LINE -->
+                <div class="navbar_buttons">
+                    <button onclick="openHome()" class="navbar_label">
+                        <img src="assets/navbar_labels/red.png" alt="Red section" />
+                        <img src="assets/icons/house.png" class="navbar_icon" alt="Red icon" />
+                        <div class="navbar_label_title">
+                            <img src="assets/navbar_labels/navbar_label_titles/red.png" alt="Red label title background">
+                            <h1>Home</h1>
+                        </div>
+                    </button>
+                    <button onclick="" class="navbar_label">
+                        <img src="assets/navbar_labels/orange_highlight.png" alt="Orange section" />
+                        <img src="assets/icons/hammer.png" class="navbar_icon" alt="Orange icon" />
+                        <div class="navbar_label_title">
+                            <img src="assets/navbar_labels/navbar_label_titles/orange_highlight.png" alt="Orange label title background">
+                            <h1>Projects</h1>
+                        </div>
+                    </button>
+                    <button onclick="openRoadmap()" class="navbar_label">
+                        <img src="assets/navbar_labels/green.png" alt="Green section" />
+                        <img src="assets/icons/roadmap.png" class="navbar_icon" alt="Green icon" />
+                        <div class="navbar_label_title">
+                            <img src="assets/navbar_labels/navbar_label_titles/green.png" alt="Green label title background">
+                            <h1>Roadmap</h1>
+                        </div>
+                    </button>
+                     <button onclick="openResources()" class="navbar_label">
+                        <img src="assets/navbar_labels/blue.png" alt="Blue section" />
+                        <img src="assets/icons/question_mark.png" class="navbar_icon" alt="Blue icon" />
+                        <div class="navbar_label_title">
+                            <img src="assets/navbar_labels/navbar_label_titles/blue.png" alt="Blue label title background">
+                            <h1>Resources</h1>
+                        </div>
+                    </button>
+                </div>
+                <div class="navbar_line" style="background-image: url('assets/navbar_lines/orange.png');">
+                </div>
+            </div>
+        </div>
+        <div class="free_cookies_popup hidden">
+            <img src="assets/cookie/freeCookies.png" alt="free cookie popup">
+        </div>
+        <div class="cookies_popup hidden">
+            <img src="assets/cookie/window.png" alt="cookie popup">
+            <div class="cookies_popup_buttons">
+                <button onclick="acceptCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/Yes_pressed.png" alt="Yes Cookie Clicked" />
+                        <img src="assets/cookie/Yes.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="Yes Cookie" />
+                        
+                    </div>
+                    
+                </button>
+                <button onclick="declineCookie()">
+                    <div class="cookies_popup_buttons_clicked_container">
+                        <img src="assets/cookie/No_pressed.png" alt="No Cookie Clicked" />
+                        <img src="assets/cookie/No.png" class="cookies_popup_buttons_clicked_container_not_pressed" alt="No Cookie" />
+                    </div>
+                </button>
+            </div>
+        </div>
+    </body>
+</html>

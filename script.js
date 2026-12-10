@@ -10,6 +10,10 @@ function openResources() {
     window.location.href = 'resources.html'
 }
 
+function openProjects() {
+    window.location.href = 'projects.html'
+}
+
 window.addEventListener("load", (event) => {
     const labels = document.querySelectorAll(".navbar_label");
     for (const button of labels) {
