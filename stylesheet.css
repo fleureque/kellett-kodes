@@ -135,6 +135,11 @@ body > * {
 .page_header {
     position: sticky;
     top: 0;
+    background-color: #ab77af;
+    align-items: center;
+    color: #d6e8f7;
+    display: flex;
+    gap: 15px;
 }
 
 h1 {
@@ -152,7 +157,7 @@ p {
 }
 
 .title_page {
-  padding: 25% 0;
+  padding: 16% 0;
   background-color: var(--background-blue);
   color: var(--title-white);
   background-size: 20px 20px;
