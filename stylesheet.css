@@ -157,7 +157,7 @@ p {
 }
 
 .title_page {
-  padding: 16% 0;
+  padding: 18% 0;
   background-color: var(--background-blue);
   color: var(--title-white);
   background-size: 20px 20px;
@@ -167,7 +167,7 @@ p {
 }
 
 .about_us {
-  padding: 10% 5%;
+  padding: 6% 5%;
   background-color: #780228;
   color:#001b3d;
   display: flex;
