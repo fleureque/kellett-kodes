@@ -40,16 +40,23 @@ function resetRoadmap() {
     for (let i = 0; i < 7; ++i) {
         const checkpoint = document.createElement('div');
         checkpoint.classList.add('roadmap_point');
+
+        
+        // Create Button
+
         const checkpoint_button = document.createElement('button');
         checkpoint_button.classList.add('roadmap_point_button');
         const img = document.createElement('img');
+        const week = document.createElement('p');
         if (mode == "godot") {
             img.src = 'assets/roadmap/godotCheckpoint.png';
         } else if (mode == "renpy") {
             img.src = 'assets/roadmap/renpyCheckpoint.png';
         }
         img.alt = `Checkpoint ${i + 1}`;
+        week.textContent = i+1;
         checkpoint_button.appendChild(img);
+        checkpoint_button.appendChild(week)
         checkpoint.appendChild(checkpoint_button);
         roadmap_points.appendChild(checkpoint);
         

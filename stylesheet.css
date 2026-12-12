@@ -350,14 +350,25 @@ p {
   background-color: transparent;
   padding: 0;
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
+
+.roadmap_point_button > * {
+  grid-area: 1/1;
+}
+
+.roadmap_point_button p {
+  font-family: VT323;
+  font-size: 2em;
+}
+
 .roadmap_point_button img {
   width: 100%;
   image-rendering: pixelated;
-  transition: transform 0.05s ease-out 0s;
 }
 
-.roadmap_point_button img:hover {
+.roadmap_point_button:hover {
   transform: scale(1.1); 
 }
 
@@ -578,7 +589,7 @@ details[open] summary {border-radius: 5px 5px 0 0;}
 
 details {
   background-color: var(--border-blue);
-  border-radius: 5px;
+  border-radius: 20px;
   border: 2px solid var(--title-white);
   margin: 2% 10%;
   
