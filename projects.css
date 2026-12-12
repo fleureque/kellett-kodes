@@ -8,14 +8,77 @@
 }
 
 .project {
-    background-color: #2c5382;
+    background-color: #345277;
     margin: 10px;
-    padding: 10px;
+    padding: 20px;
     border-radius: 20px;
     border: 2px solid #ffffff;
     transition: transform 0.15s ease-in-out;
+    display: flex;
+    flex-direction: column;
 }
 
 .project:hover {
-    transform: scale(1.05) rotate(1deg);
+    transform: scale(1.05) rotate(0.5deg);
+}
+
+.links {
+    display: flex;
+    height: 50px;
+    margin: 10px;
+    gap: 30px;
+}
+
+.links img {
+    height: 100%;
+    
+}
+
+.links a {
+    transition: transform 0.15s ease-in-out;
+}
+
+.links a:hover {
+    filter: invert(35%) sepia(90%) saturate(2000%) hue-rotate(200deg) brightness(95%) contrast(105%);
+    transform: scale(1.05);
+}
+
+.project h1 {
+    font-family: Garet;
+    font-weight: bold;
+    font-size: 2em;
+    color: var(--title-white);
+    margin-bottom: 0;
+}
+
+.project h2 {
+    font-family: Garet;
+    font-weight: normal;
+    font-size: 1.25em;
+    margin-top: 0;
+    color: var(--title-white);
+}
+
+.project p {
+    font-family: Garet;
+    font-weight: normal;
+    font-size: 1em;
+    margin: 10px 0px;
+}
+
+.project > img {
+    max-width: 100%;
+}
+
+.project a {
+    display: flex;
+    color: var(--title-white);
+    text-decoration: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.project a p {
+    font-family: VT323;
+    font-size: 2em;
 }
