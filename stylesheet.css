@@ -167,6 +167,14 @@ p {
   background-image:
       linear-gradient(to right, var(--border-blue) 1px, transparent 1px),
       linear-gradient(to bottom, var(--border-blue) 1px, transparent 1px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title_page h1 {
+  margin: 0;
 }
 
 .about_us {
@@ -194,6 +202,7 @@ p {
   display: flex;
   flex-direction: row;
   gap: 16px;
+  z-index: 100;
 }
 
 
@@ -488,7 +497,7 @@ p {
 
 
 .cookies_popup_buttons {
-  z-index: 100;
+  z-index: 50;
   display: flex;
   width: 100%;
   align-items: center;

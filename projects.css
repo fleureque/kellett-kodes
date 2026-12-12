@@ -1,0 +1,21 @@
+.project_grid {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5%;
+    align-items: start;
+}
+
+.project {
+    background-color: #2c5382;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #ffffff;
+    transition: transform 0.15s ease-in-out;
+}
+
+.project:hover {
+    transform: scale(1.05) rotate(1deg);
+}
