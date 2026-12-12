@@ -6,6 +6,10 @@ body {
 body > * {
   grid-area: 1 / 1;
 }
+
+:root {
+  interpolate-size: allow-keywords;
+}
 /* NAVBAR */
 .navbar {
   position: sticky;
@@ -157,7 +161,6 @@ p {
 }
 
 .title_page {
-  padding: 18% 0;
   background-color: var(--background-blue);
   color: var(--title-white);
   background-size: 20px 20px;
@@ -524,3 +527,70 @@ p {
   filter: brightness(80%);
 }
 
+
+/* Inspired by https://codepen.io/SitePoint/pen/eYxOGvg */
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+summary::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: url('assets/dropdown/arrow.png') no-repeat;
+  background-size: contain;
+  transition: 0.2s;
+}
+
+details[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  font-family: Garet;
+  font-weight: 500;
+  font-size: 1.5em;
+  color: var(--title-white);
+  border-radius: 5px;
+  padding: 20px;
+}
+
+details[open] summary {border-radius: 5px 5px 0 0;}
+
+details {
+  background-color: var(--border-blue);
+  border-radius: 5px;
+  border: 2px solid var(--title-white);
+  margin: 2% 10%;
+  
+}
+
+/* lol i took this from ai */
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  padding-left: 20px;
+  padding-right: 20px;
+  transition: 
+    block-size 0.2s ease-out,
+    content-visibility 0.2s ease-out allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  padding-bottom: 20px;
+}
+
+details p {
+  font-size: 1.3em;
+}
