@@ -6,6 +6,10 @@
     color: #d6e8f7;
     display: flex;
     gap: 15px;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 0;
+    padding-right: 30px;
 }
 
 
@@ -14,4 +18,28 @@
     .page_header > h1 {
         display: none;
     }
+}
+
+@media (width >= 700px) {
+    .page_header {
+        display: none;
+    }
+}
+
+.hamburger_toggle {
+    opacity: 0;
+    position: absolute;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger .slice {
+    height: 2px !important;
+    width: 25px;
+    background-color: var(--title-white);
 }

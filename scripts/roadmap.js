@@ -173,13 +173,13 @@ function displayCheckpoint(number) {
     
     if (window.innerWidth < 900) {
         if (checkpoints_showing.every(v => v === false)) {
-            console.log("hi")
-            roadmap.classList.add("hiding");
-            roadmap.classList.remove("showing");
-        } else {
-            roadmap.classList.add("showing");
-            roadmap.classList.remove("hiding");
-        }
+                console.log("hi")
+                roadmap.classList.add("hiding");
+                roadmap.classList.remove("showing");
+            } else {
+                roadmap.classList.add("showing");
+                roadmap.classList.remove("hiding");
+            }
     }
     
     console.log(checkpoints_showing)
