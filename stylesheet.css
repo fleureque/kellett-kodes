@@ -155,10 +155,24 @@ p {
   justify-content: end;
   padding: 20px;
   box-sizing: border-box;
-  top: 0;
-  height: 100vh;
-  width: fit-content;
+  bottom: 0;
 }
+
+@media (width <= 700px) {
+  .roadmap_selector {
+    flex-direction: row;
+    justify-content: center;
+    align-items: end;
+    width: 100%;
+    height: fit-content;
+  }
+  .roadmap_selector_button img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
 .roadmap_selector_button {
   height: 10%;
   border: none;
@@ -170,7 +184,7 @@ p {
 }
 .roadmap_selector_button img {
   display: block;
-  height: 100%;
+  height: clamp(75px, 7vh, 200px);
   transition: scale 0.1s ease-out 0s;
   image-rendering: pixelated;
 }
@@ -203,6 +217,7 @@ p {
   width: 100%;
   background-size: 20px 20px;
   background-position: -19px -19px;
+  height: auto;
 }
 
 .roadmap.godot {
@@ -279,7 +294,7 @@ p {
 }
 
 .roadmap_popup {
-  height: 50vh;
+  height: auto;
   transition: opacity 0.1s ease-out 0s, clip-path 0.1s ease-out 0s;
   display: grid;
 }

@@ -1,15 +1,29 @@
 .project_grid {
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
     box-sizing: border-box;
     padding: 5%;
     align-items: start;
 }
 
+@media (width <= 850px) {
+    .project_grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 5%;
+        align-items: start;
+    }
+
+}
+
 .project {
     background-color: #294160;
-    margin: 20px 10px;
+    margin-top: 20px;
+    margin-left: 10px;
+    margin-right: 10px;
     padding: 20px;
     border-radius: 20px;
     border: 2px solid #ffffff;

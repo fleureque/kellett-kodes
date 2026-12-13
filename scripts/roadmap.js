@@ -66,7 +66,7 @@ function resetRoadmap() {
         const popup_img = document.createElement('img');
         popup_img.alt = `Description for Checkpoint ${i + 1}`;
         popup.classList.add("roadmap_popup");
-        if (i % 2 == 0) {
+        if (i % 2 == 0 || window.innerWidth < 900) {
             popup.classList.add("roadmap_popup_right");
             popup.classList.add("roadmap_popup_right_hidden");
             if (mode == "godot") {
@@ -93,7 +93,7 @@ function resetRoadmap() {
         const popup_title = document.createElement('h1');
         popup_title.textContent = `Week ${i + 1}`;
 
-        if (i % 2 == 0) {
+        if (i % 2 == 0 || window.innerWidth < 900) {
             popup_text.classList.add("roadmap_popup_text_right");
         } else {
             popup_text.classList.add("roadmap_popup_text_left");
@@ -126,22 +126,23 @@ function resetRoadmap() {
     let roadmap_selector_godot = roadmap_selector.querySelector('.roadmap_selector_button_godot')
     let roadmap_selector_renpy = roadmap_selector.querySelector('.roadmap_selector_button_renpy')
     if (mode == "godot") {
-        roadmap_selector_godot.firstElementChild.classList.remove("not_selected");
-        roadmap_selector_renpy.firstElementChild.classList.add("not_selected");
+        roadmap_selector_godot.querySelector('img').classList.remove("not_selected");
+        roadmap_selector_renpy.querySelector('img').classList.add("not_selected");
     } else if (mode == "renpy") {
-        roadmap_selector_renpy.firstElementChild.classList.remove("not_selected");
-        roadmap_selector_godot.firstElementChild.classList.add("not_selected");
+        roadmap_selector_renpy.querySelector('img').classList.remove("not_selected");
+        roadmap_selector_godot.querySelector('img').classList.add("not_selected");
     }
 }
 
 
 window.addEventListener("load", resetRoadmap);
+window.addEventListener("resize", resetRoadmap);
 
 function displayCheckpoint(number) {
     const popup = checkpoints[number].querySelector(".roadmap_popup")
     console.log(checkpoints_showing[number])
     if (!checkpoints_showing[number]) {
-        if (number % 2 == 0) {
+        if (number % 2 == 0 || window.innerWidth < 900) {
             popup.classList.remove("roadmap_popup_right_hidden");
             popup.classList.add("roadmap_popup_right_shown")
         } else {
@@ -150,7 +151,7 @@ function displayCheckpoint(number) {
         }
         checkpoints_showing[number] = true
     } else {
-        if (number % 2 == 0) {
+        if (number % 2 == 0 || window.innerWidth < 900) {
             popup.classList.remove("roadmap_popup_right_shown");
             popup.classList.add("roadmap_popup_right_hidden")
         } else {
