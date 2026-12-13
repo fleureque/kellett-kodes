@@ -132,6 +132,11 @@ function resetRoadmap() {
         roadmap_selector_renpy.querySelector('img').classList.remove("not_selected");
         roadmap_selector_godot.querySelector('img').classList.add("not_selected");
     }
+
+    if (window.innerWidth >= 900) {
+        roadmap.classList.add("hiding");
+        roadmap.classList.remove("showing");
+    }
 }
 
 
@@ -139,7 +144,8 @@ window.addEventListener("load", resetRoadmap);
 window.addEventListener("resize", resetRoadmap);
 
 function displayCheckpoint(number) {
-    const popup = checkpoints[number].querySelector(".roadmap_popup")
+    const popup = checkpoints[number].querySelector(".roadmap_popup");
+    const button = checkpoints[number].querySelector(".roadmap_point_button");
     console.log(checkpoints_showing[number])
     if (!checkpoints_showing[number]) {
         if (number % 2 == 0 || window.innerWidth < 900) {
@@ -149,6 +155,8 @@ function displayCheckpoint(number) {
             popup.classList.remove("roadmap_popup_left_hidden");
             popup.classList.add("roadmap_popup_left_shown")
         }
+        button.classList.add("showing")
+        button.classList.remove("hiding");
         checkpoints_showing[number] = true
     } else {
         if (number % 2 == 0 || window.innerWidth < 900) {
@@ -158,8 +166,23 @@ function displayCheckpoint(number) {
             popup.classList.remove("roadmap_popup_left_shown");
             popup.classList.add("roadmap_popup_left_hidden")
         }
+        button.classList.add("hiding");
+        button.classList.remove("showing");
         checkpoints_showing[number] = false
     }
+    
+    if (window.innerWidth < 900) {
+        if (checkpoints_showing.every(v => v === false)) {
+            console.log("hi")
+            roadmap.classList.add("hiding");
+            roadmap.classList.remove("showing");
+        } else {
+            roadmap.classList.add("showing");
+            roadmap.classList.remove("hiding");
+        }
+    }
+    
+    console.log(checkpoints_showing)
 }
 
 function changeToGodotMode() {
