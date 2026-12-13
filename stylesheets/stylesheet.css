@@ -496,7 +496,7 @@ summary::after {
   content: '';
   width: 18px;
   height: 18px;
-  background: url('/assets/dropdown/arrow.png') no-repeat;
+  background: url('../assets/dropdown/arrow.png') no-repeat;
   background-size: contain;
   transition: 0.2s;
 }
