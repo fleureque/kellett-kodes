@@ -1,0 +1,17 @@
+.page_header {
+    position: sticky;
+    top: 0;
+    background-color: #ab77af;
+    align-items: center;
+    color: #d6e8f7;
+    display: flex;
+    gap: 15px;
+}
+
+
+
+@media (width <= 700px) {
+    .page_header > h1 {
+        display: none;
+    }
+}

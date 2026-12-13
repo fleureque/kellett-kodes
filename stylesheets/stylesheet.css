@@ -25,16 +25,6 @@ body > * {
   min-width: 0; 
 }
 
-.page_header {
-    position: sticky;
-    top: 0;
-    background-color: #ab77af;
-    align-items: center;
-    color: #d6e8f7;
-    display: flex;
-    gap: 15px;
-}
-
 h1 {
     font-family: VT323;
     font-size: clamp(30px, 10vw, 73px);
