@@ -10,117 +10,6 @@ body > * {
 :root {
   interpolate-size: allow-keywords;
 }
-/* NAVBAR */
-.navbar {
-  position: sticky;
-  top: 0;  
-  height: 100vh;
-  flex: 0 0 6%;
-  
-  /* grid display is for the button and line to be able to layer */
-  display: grid;
-}
-
-.navbar  > * {
-  /* enforces a single layer */
-  grid-area: 1 / 1;
-}
-
-
-.buttons {
-  display: flex;
-  flex-direction: column;
-}
-
-.navbar {
-  background-size: 15px 15px;
-  background-position: -19px -19px;
-  background-image: radial-gradient(#b8c8e5 3px, #AABEE5 0);
-
-}
-
-
-.navbar_label {
-  width: 80%;
-  border: none;
-  background-color: transparent;
-  cursor: pointer;
-  margin-top: 1vh;
-  padding: 0;
-
-  /* grid display is for the button and icon to be able to layer */
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.navbar_label img {
-  /* enforces a single layer */
-  grid-area: 1 / 1; 
-  display: block;
-  width: 100%;
-  height: auto;
-  /* ensures pixel perfect */
-  image-rendering: pixelated;
-}
-
-.navbar_label.ready:hover .navbar_label_title {
-  clip-path: inset(0 0 0 0);
-}
-
-.navbar_label_title {
-  position: absolute;
-  z-index: 2;
-  height: 100%;
-  right: 0;
-  transform: translateX(-20%);
-  display: grid;
-  clip-path: inset(0 0 0 100%);
-  place-items: center;
-}
-
-.navbar_label_title.ready {
-  transition: clip-path 0.15s ease-out 0s;
-}
-
-.navbar_label_title > * {
-  grid-area: 1 / 1; 
-}
-
-.navbar_label_title img {
-  display: block;
-  width: auto;
-  height: 100%;
-  /* ensures pixel perfect */
-  image-rendering: pixelated;
-}
-
-.navbar_label_title h1 {
-  color: white;
-  font-size: 50px;
-}
-
-.navbar_icon {
-  z-index: 2;
-  padding-left: 25%;
-  padding-right: 10%;
-  box-sizing: border-box;
-}
-
-.navbar_line {
-  width: 80%;
-  z-index: 1;
-  background-image: url("assets/navbar_lines/red.png");
-  background-size: contain;
-  background-repeat: repeat-y;
-  background-size: 100% auto;
-  background-position: top center;
-  min-height: 100vh;
-  /* ensures pixel perfect */
-  image-rendering: pixelated;
-  /* allows the buttons under the line div to be clicked  */
-  pointer-events: none;
-}
 
 
 /* PAGE */
@@ -148,14 +37,14 @@ body > * {
 
 h1 {
     font-family: VT323;
-    font-size: 73px;
+    font-size: clamp(30px, 10vw, 73px);
     padding: 0%;
     margin: 0%;
 }
 
 p {
     font-family: Garet;
-    font-size: 25px;
+    font-size: clamp(16px, 5vw, 25px);
     padding: 0%;
     margin: 0%;
 }
@@ -171,7 +60,8 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6vh 0;
+  padding: 6vh 2vw;
+  box-sizing: border-box;
 }
 
 .title_page h1 {
@@ -179,20 +69,19 @@ p {
 }
 
 .about_us {
-  padding: 6% 5%;
+  padding: 5%;
   background-color: #780228;
   color:#001b3d;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: row;
+  flex-direction: column;
   min-width: 0; 
 }
 
 .contact_us {
   text-align: center;
-  padding-top: 20%;
-  padding-bottom: 30%;
+  padding: 15%;
   background-color: #001b3d;
   color: #d6e8f7;
 }
@@ -212,6 +101,7 @@ p {
   width: 30%;
   text-align: center;
 }
+
 
 .three_quart_split {
   display: inline-block;
@@ -233,7 +123,10 @@ p {
 }
 
 .half_img {
-  width: 300px;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  display: block;
 }
 
 .renpy_section {

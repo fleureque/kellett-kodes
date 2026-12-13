@@ -19,7 +19,7 @@
 }
 
 .project:hover {
-    transform: scale(1.02) rotate(0.5deg);
+    transform: scale(1.02);
 }
 
 .links {
