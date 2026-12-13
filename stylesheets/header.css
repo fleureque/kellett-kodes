@@ -2,20 +2,20 @@
     position: sticky;
     top: 0;
     background-color: #ab77af;
-    align-items: center;
     color: #d6e8f7;
-    display: flex;
-    gap: 15px;
-    display: flex;
-    justify-content: space-between;
     padding-left: 0;
     padding-right: 30px;
 }
 
-
+.page_header_top {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+}
 
 @media (width <= 700px) {
-    .page_header > h1 {
+    .page_header_top > h1 {
         display: none;
     }
 }
@@ -26,9 +26,9 @@
     }
 }
 
-.hamburger_toggle {
-    opacity: 0;
+#hamburger_toggle {
     position: absolute;
+    display: none;
 }
 
 .hamburger {
@@ -42,4 +42,19 @@
     height: 2px !important;
     width: 25px;
     background-color: var(--title-white);
+    transition: all 0.2s ease;
+}
+
+
+/* From https://christiantietze.de/posts/2025/01/responsive-scalable-hamburger-menu-accessible-css/ */
+#hamburger_toggle:checked ~ .hamburger .slice:nth-child(1) {
+  top: calc(50% - 33% + 2px / 2);
+  transform: rotate(45deg);
+}
+#hamburger_toggle:checked ~ .hamburger .slice:nth-child(2) {
+  opacity: 0;
+}
+#hamburger_toggle:checked ~ .hamburger .slice:nth-child(3) {
+  top: calc(-50% + 2px / 2);
+  transform: rotate(-45deg);
 }
