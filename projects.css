@@ -8,8 +8,8 @@
 }
 
 .project {
-    background-color: #2d4768;
-    margin: 10px;
+    background-color: #294160;
+    margin: 20px 10px;
     padding: 20px;
     border-radius: 20px;
     border: 2px solid #ffffff;
@@ -19,7 +19,7 @@
 }
 
 .project:hover {
-    transform: scale(1.05) rotate(0.5deg);
+    transform: scale(1.02) rotate(0.5deg);
 }
 
 .links {
@@ -73,7 +73,6 @@
 .project a {
     display: flex;
     color: var(--title-white);
-    text-decoration: none;
     align-items: center;
     gap: 10px;
 }

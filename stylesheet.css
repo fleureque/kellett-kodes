@@ -171,6 +171,7 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 6vh 0;
 }
 
 .title_page h1 {
@@ -253,24 +254,17 @@ p {
 
 
 /* ROADMAP */
-.roadmap_display {
-  display: grid;
-}
-
-
-.roadmap_display > * {
-  grid-area: 1 / 1;
-}
-
 .roadmap_selector {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 20px;
-  position: sticky;
+  position: fixed;
+  justify-content: end;
+  padding: 20px;
+  box-sizing: border-box;
   top: 0;
   height: 100vh;
-  margin-left: 20px;
+  width: fit-content;
 }
 .roadmap_selector_button {
   height: 10%;
@@ -285,15 +279,26 @@ p {
   display: block;
   height: 100%;
   transition: scale 0.1s ease-out 0s;
+  image-rendering: pixelated;
 }
 
-.roadmap_selector_button img:hover {
+.roadmap_selector_button img.not_selected:hover {
+  cursor: pointer;
   transform: scale(1.1); 
+  filter: brightness(1) !important;
+}
+
+.roadmap_selector_button img:active {
+  transform: scale(0.95); 
 }
 
 .roadmap_selector_button img.not_selected {
   scale: 0.9;
   filter: brightness(0.5);
+}
+
+.roadmap_selector_button {
+  cursor: default;
 }
 
 .roadmap {
@@ -442,6 +447,8 @@ p {
 
 .roadmap_popup_text h1 {
   color: white;
+  font-size: 3em;
+  font-weight: normal;
 }
 
 .faq_1 {
